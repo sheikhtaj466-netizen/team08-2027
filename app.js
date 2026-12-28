@@ -38,11 +38,15 @@ const confirmAmountInput = document.getElementById("confirmAmountInput");
 const utrInput = document.getElementById("utrInput");
 const submitPaymentBtn = document.getElementById("submitPaymentBtn");
 const submissionBanner = document.getElementById("submissionBanner");
+const submissionBannerText = document.getElementById("submissionBannerText");
 
 const confirmedCount = document.getElementById("confirmedCount");
+const squadSearch = document.getElementById("squadSearch");
 const squadGrid = document.getElementById("squadGrid");
 const toastEl = document.getElementById("toast");
 
+let confirmedMembers = [];
+let squadSearchQuery = "";
 let toastTimer = null;
 let qrTimer = null;
 
@@ -59,7 +63,7 @@ function showToast(message, type = "") {
 }
 
 function escapeHtml(str) {
-  return String(str)
+  return String(str ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -205,7 +209,7 @@ function updateUpiPayment(rawValue, syncConfirmField = true) {
 
   clearTimeout(qrTimer);
   qrTimer = setTimeout(() => {
-    upiQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUri)}`;
+    upiQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(upiUri)}`;
   }, 180);
 }
 
@@ -262,7 +266,32 @@ function initUpiControls() {
 // ===========================
 // PAYMENT PROOF SUBMISSION
 // ===========================
+function syncSubmissionStatusBanner() {
+  const lastUtr = sessionStorage.getItem("team08_last_utr");
+  if (!lastUtr) return;
+
+  const isApproved = confirmedMembers.some(
+    (m) => String(m.utr || "").toLowerCase() === lastUtr.toLowerCase()
+  );
+
+  submissionBanner.classList.remove("hidden");
+
+  if (isApproved) {
+    submissionBanner.classList.add("verified");
+    submissionBannerText.textContent =
+      "Pass Confirmed! Your payment has been verified by Admin and your name is now live on the Confirmed Squad wall.";
+  } else {
+    submissionBanner.classList.remove("verified");
+    submissionBannerText.textContent =
+      "Submission received! Your payment is pending Admin approval. Once verified, your name will appear live on the Confirmed Squad wall.";
+  }
+}
+
 function initPaymentForm() {
+  if (sessionStorage.getItem("team08_last_utr")) {
+    syncSubmissionStatusBanner();
+  }
+
   paymentForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -297,8 +326,9 @@ function initPaymentForm() {
         createdAt: serverTimestamp()
       });
 
+      sessionStorage.setItem("team08_last_utr", utr);
       utrInput.value = "";
-      submissionBanner.classList.remove("hidden");
+      syncSubmissionStatusBanner();
       showToast("Payment submitted! Waiting for Admin approval.", "success");
     } catch (err) {
       console.error("Payment submit error:", err);
@@ -313,7 +343,62 @@ function initPaymentForm() {
 // ===========================
 // REAL-TIME CONFIRMED SQUAD
 // ===========================
+function renderSquad() {
+  confirmedCount.textContent = `${confirmedMembers.length} Confirmed`;
+
+  if (confirmedMembers.length === 0) {
+    squadGrid.innerHTML = `
+      <div class="empty-state">
+        No confirmed passes yet. Be the first from ${escapeHtml(PARTY_CONFIG.gangName)} to lock your spot.
+      </div>
+    `;
+    return;
+  }
+
+  const filtered = confirmedMembers.filter((member) => {
+    if (!squadSearchQuery) return true;
+    return String(member.name || "").toLowerCase().includes(squadSearchQuery);
+  });
+
+  if (filtered.length === 0) {
+    squadGrid.innerHTML = `
+      <div class="empty-state">
+        No confirmed member matches "${escapeHtml(squadSearchQuery)}".
+      </div>
+    `;
+    return;
+  }
+
+  squadGrid.innerHTML = filtered
+    .map((member) => {
+      const safeName = escapeHtml(member.name);
+      const initials = escapeHtml(getInitials(member.name));
+      const amount = Number(member.amount) || PARTY_CONFIG.minAmount;
+
+      return `
+        <article class="squad-card">
+          <div class="squad-avatar">${initials}</div>
+          <div class="squad-info">
+            <div class="squad-name">${safeName}</div>
+            <div class="squad-meta">
+              <span class="verified-tag">✓ Verified Pass</span>
+            </div>
+          </div>
+          <span class="squad-amount">₹${amount}</span>
+        </article>
+      `;
+    })
+    .join("");
+}
+
 function listenConfirmedSquad() {
+  if (squadSearch) {
+    squadSearch.addEventListener("input", (e) => {
+      squadSearchQuery = e.target.value.trim().toLowerCase();
+      renderSquad();
+    });
+  }
+
   const q = query(
     collection(db, "payments"),
     where("status", "==", "approved")
@@ -327,44 +412,15 @@ function listenConfirmedSquad() {
         members.push({ id: docSnap.id, ...docSnap.data() });
       });
 
-      // Sort newest approved first (client-side so no composite index is needed)
       members.sort((a, b) => {
         const timeA = a.approvedAt?.toMillis?.() || a.createdAt?.toMillis?.() || 0;
         const timeB = b.approvedAt?.toMillis?.() || b.createdAt?.toMillis?.() || 0;
         return timeB - timeA;
       });
 
-      confirmedCount.textContent = `${members.length} Confirmed`;
-
-      if (members.length === 0) {
-        squadGrid.innerHTML = `
-          <div class="empty-state">
-            No confirmed passes yet. Be the first from ${escapeHtml(PARTY_CONFIG.gangName)} to lock your spot.
-          </div>
-        `;
-        return;
-      }
-
-      squadGrid.innerHTML = members
-        .map((member) => {
-          const safeName = escapeHtml(member.name);
-          const initials = escapeHtml(getInitials(member.name));
-          const amount = Number(member.amount) || PARTY_CONFIG.minAmount;
-
-          return `
-            <article class="squad-card">
-              <div class="squad-avatar">${initials}</div>
-              <div class="squad-info">
-                <div class="squad-name">${safeName}</div>
-                <div class="squad-meta">
-                  <span class="verified-tag">✓ Verified Pass</span>
-                </div>
-              </div>
-              <span class="squad-amount">₹${amount}</span>
-            </article>
-          `;
-        })
-        .join("");
+      confirmedMembers = members;
+      renderSquad();
+      syncSubmissionStatusBanner();
     },
     (err) => {
       console.error("Confirmed squad listener error:", err);

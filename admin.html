@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Team_08 • Admin Console</title>
+  <title>Team_08 • Super Admin Console</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,11 +14,11 @@
     <div class="glass admin-login-card">
       <div style="text-align: center; margin-bottom: 22px;">
         <div class="gate-kicker">Team_08 • Private Access</div>
-        <h1 style="font-size: 1.65rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px;">
+        <h1 style="font-size: 1.68rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px;">
           Admin Console
         </h1>
         <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Sign in to manage party payments, approvals, and live visitor logs.
+          Sign in to control payments, confirmed squad, and live visitor logs.
         </p>
       </div>
 
@@ -63,6 +63,14 @@
 
         <div style="display: flex; align-items: center; gap: 8px;">
           <a href="index.html" class="btn btn-ghost btn-sm">View Site</a>
+          <a
+            href="https://chat.whatsapp.com/HGo6AwY0MVR6kYD3YVJoqK?s=cl&p=a&iam=2"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp btn-sm"
+          >
+            Group
+          </a>
           <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
         </div>
       </div>
@@ -70,6 +78,29 @@
 
     <main class="admin-main">
       <div class="container">
+
+        <!-- Dashboard Header & Super Actions -->
+        <section class="admin-header-bar">
+          <div>
+            <p class="eyebrow">Control Center</p>
+            <h1 class="section-title">NYE 2027 Dashboard</h1>
+          </div>
+
+          <div class="admin-quick-actions">
+            <button type="button" id="openAddModalBtn" class="btn btn-primary btn-sm">
+              + Add Member
+            </button>
+            <button type="button" id="copyWaListBtn" class="btn btn-whatsapp btn-sm">
+              Copy WhatsApp List
+            </button>
+            <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-sm">
+              Export CSV
+            </button>
+            <button type="button" id="clearVisitorsBtn" class="btn btn-fail btn-sm">
+              Clear Visitors
+            </button>
+          </div>
+        </section>
 
         <!-- Live Summary Stats -->
         <section class="stats-grid" aria-label="Payment and Visitor Summary">
@@ -79,7 +110,7 @@
           </div>
 
           <div class="stat-card">
-            <div class="stat-label">Successful</div>
+            <div class="stat-label">Confirmed Squad</div>
             <div id="statApproved" class="stat-value green">0</div>
           </div>
 
@@ -106,10 +137,13 @@
               Pending (<span id="tabPendingCount">0</span>)
             </button>
             <button type="button" class="tab-btn" data-tab="approved" role="tab">
-              Successful (<span id="tabApprovedCount">0</span>)
+              Confirmed Squad (<span id="tabApprovedCount">0</span>)
             </button>
             <button type="button" class="tab-btn" data-tab="failed" role="tab">
               Failed (<span id="tabFailedCount">0</span>)
+            </button>
+            <button type="button" class="tab-btn" data-tab="all" role="tab">
+              All (<span id="tabAllCount">0</span>)
             </button>
             <button type="button" class="tab-btn" data-tab="visitors" role="tab">
               Visitors (<span id="tabVisitorsCount">0</span>)
@@ -120,7 +154,7 @@
             type="search"
             id="adminSearch"
             class="input search-input"
-            placeholder="Search name or UTR..."
+            placeholder="Search name, UTR, or amount..."
             autocomplete="off"
           />
         </section>
@@ -135,9 +169,75 @@
 
     <footer class="footer">
       <div class="container">
-        <strong>Team_08</strong> &mdash; Admin Control Panel • Happy New Year 2027
+        <strong>Team_08</strong> &mdash; Super Admin Control Panel • Happy New Year 2027
       </div>
     </footer>
+  </div>
+
+  <!-- Add / Edit Member Modal -->
+  <div id="memberModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="memberModalTitle">Add Member Manually</h3>
+        <button type="button" id="closeMemberModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="memberModalForm" class="form-stack" autocomplete="off">
+        <input type="hidden" id="editDocId" value="" />
+
+        <div class="field">
+          <label for="modalNameInput">Member Name</label>
+          <input
+            type="text"
+            id="modalNameInput"
+            class="input"
+            placeholder="e.g. Rahul"
+            minlength="2"
+            maxlength="50"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="modalAmountInput">Amount (₹)</label>
+          <input
+            type="number"
+            id="modalAmountInput"
+            class="input mono"
+            value="320"
+            min="320"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="modalUtrInput">UTR / Reference Note</label>
+          <input
+            type="text"
+            id="modalUtrInput"
+            class="input mono"
+            placeholder="e.g. CASH-PAID or 12-digit UTR"
+            minlength="6"
+            maxlength="30"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="modalStatusSelect">Payment Status</label>
+          <select id="modalStatusSelect" class="input">
+            <option value="approved">Confirmed Squad (Successful)</option>
+            <option value="pending">Pending Verification</option>
+            <option value="failed">Failed</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelMemberModalBtn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="saveMemberBtn" class="btn btn-primary">Save Record</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Toast Notification -->

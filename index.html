@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Team_08 • Happy New Year 2027</title>
-  <meta name="description" content="Official New Year 2027 celebration pass and contribution portal for Team_08." />
+  <meta name="description" content="Official New Year 2027 celebration portal for Team_08." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="locked">
 
-  <!-- Entry Gate Modal -->
+  <!-- Entry Gate Overlay -->
   <div id="entryGate" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <div class="gate-card">
       <div class="gate-kicker">Team_08 • Exclusive Access</div>
-      <h1 id="gateTitle">New Year 2027</h1>
-      <p>Enter your name to view the party lineup, contribute your pass, and check the confirmed squad.</p>
+      <h1 id="gateTitle">Happy New Year 2027</h1>
+      <p>Enter your name to unlock the party lineup, contribute your pass, and view the confirmed squad.</p>
 
       <form id="gateForm" class="gate-form" autocomplete="off">
         <div class="field">
@@ -36,7 +36,7 @@
     </div>
   </div>
 
-  <!-- Top Navigation -->
+  <!-- Sticky Top Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
@@ -44,7 +44,14 @@
         <span>Team_08</span>
       </a>
 
-      <div id="navGuestPill" class="nav-pill">
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#lineup" class="nav-link">Lineup</a>
+        <a href="#contribute" class="nav-link">Contribute</a>
+        <a href="#squad" class="nav-link">Squad</a>
+        <a href="#whatsapp" class="nav-link">WhatsApp</a>
+      </nav>
+
+      <div id="navGuestPill" class="nav-pill" title="Current Guest">
         <span class="live-dot"></span>
         <span id="navGuestName">Guest</span>
       </div>
@@ -92,8 +99,16 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#contribute" class="btn btn-primary">Pay Party Contribution</a>
+          <a href="#contribute" class="btn btn-primary">Pay Contribution</a>
           <a href="#squad" class="btn btn-secondary">Confirmed Squad</a>
+          <a
+            href="https://chat.whatsapp.com/HGo6AwY0MVR6kYD3YVJoqK?s=cl&p=a&iam=2"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
+          >
+            Join Team_08 Group
+          </a>
         </div>
       </div>
     </section>
@@ -125,7 +140,7 @@
               <span class="menu-tag">Lounge</span>
             </div>
             <h3>Hookah Sessions</h3>
-            <p>Rich, smooth flavours lined up for chilled late-night conversations till dawn.</p>
+            <p>Smooth, rich flavours lined up for chilled late-night conversations till dawn.</p>
           </article>
 
           <article class="menu-card">
@@ -181,13 +196,15 @@
         <div class="pay-grid">
           <!-- Step 1: Pay via UPI -->
           <div class="glass panel">
-            <h3 class="panel-title">Step 1 — Pay via UPI</h3>
+            <span class="step-badge">Step 01</span>
+            <h3 class="panel-title">Pay via UPI</h3>
             <p class="panel-sub">Minimum ₹320 per person. You can contribute ₹320 or any higher amount.</p>
 
             <div class="amount-chips">
               <button type="button" class="chip active" data-amount="320">₹320</button>
               <button type="button" class="chip" data-amount="400">₹400</button>
               <button type="button" class="chip" data-amount="500">₹500</button>
+              <button type="button" class="chip" data-amount="1000">₹1000</button>
             </div>
 
             <div class="field">
@@ -223,10 +240,11 @@
             </div>
           </div>
 
-          <!-- Step 2: Submit Transaction ID -->
+          <!-- Step 2: Submit Payment Proof -->
           <div class="glass panel">
-            <h3 class="panel-title">Step 2 — Submit Payment Proof</h3>
-            <p class="panel-sub">After paying, enter your 12-digit UTR / Transaction ID for admin approval.</p>
+            <span class="step-badge">Step 02</span>
+            <h3 class="panel-title">Submit Payment Proof</h3>
+            <p class="panel-sub">After paying, enter your 12-digit UTR / Transaction ID for Admin verification.</p>
 
             <form id="paymentForm" class="form-stack" autocomplete="off">
               <div class="field">
@@ -268,7 +286,7 @@
               </div>
 
               <div class="note-box">
-                Your name will appear on the Confirmed Squad wall right after Admin verifies your transaction.
+                Your name appears on the Confirmed Squad wall immediately once Admin approves your transaction.
               </div>
 
               <button type="submit" id="submitPaymentBtn" class="btn btn-primary btn-full">
@@ -277,7 +295,17 @@
             </form>
 
             <div id="submissionBanner" class="submission-banner hidden">
-              Submission received! Your payment is currently pending Admin verification. Once approved, your name will appear live below.
+              <span id="submissionBannerText">
+                Submission received! Your payment is pending Admin approval. Once verified, your name will appear live on the Confirmed Squad wall.
+              </span>
+              <a
+                href="https://chat.whatsapp.com/HGo6AwY0MVR6kYD3YVJoqK?s=cl&p=a&iam=2"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp btn-sm"
+              >
+                Join Team_08 WhatsApp Group
+              </a>
             </div>
           </div>
         </div>
@@ -295,8 +323,42 @@
           <span class="section-count" id="confirmedCount">0 Confirmed</span>
         </div>
 
+        <div class="squad-toolbar">
+          <input
+            type="search"
+            id="squadSearch"
+            class="input search-input"
+            placeholder="Find a confirmed member..."
+            autocomplete="off"
+          />
+        </div>
+
         <div id="squadGrid" class="squad-grid">
           <div class="empty-state">Loading confirmed Team_08 members...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WhatsApp VIP Community Section -->
+    <section class="section" id="whatsapp">
+      <div class="container">
+        <div class="wa-card">
+          <div class="wa-content">
+            <span class="wa-pill">Official Squad Hub</span>
+            <h2>Join the Team_08 WhatsApp Group</h2>
+            <p>
+              Exact venue pin, arrival timing, menu updates, and New Year Eve coordination are shared directly inside the official group.
+            </p>
+          </div>
+
+          <a
+            href="https://chat.whatsapp.com/HGo6AwY0MVR6kYD3YVJoqK?s=cl&p=a&iam=2"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
+          >
+            Open WhatsApp Group
+          </a>
         </div>
       </div>
     </section>
