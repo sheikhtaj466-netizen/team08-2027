@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team_08 • Happy New Year 2027</title>
+  <meta name="description" content="Official New Year 2027 celebration pass and contribution portal for Team_08." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Entry Gate Modal -->
+  <div id="entryGate" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-kicker">Team_08 • Exclusive Access</div>
+      <h1 id="gateTitle">New Year 2027</h1>
+      <p>Enter your name to view the party lineup, contribute your pass, and check the confirmed squad.</p>
+
+      <form id="gateForm" class="gate-form" autocomplete="off">
+        <div class="field">
+          <label for="gateNameInput">Your Name</label>
+          <input
+            type="text"
+            id="gateNameInput"
+            class="input"
+            placeholder="e.g. Rahul, Sameer, Arjun"
+            minlength="2"
+            maxlength="50"
+            required
+          />
+        </div>
+        <button type="submit" id="gateSubmitBtn" class="btn btn-primary btn-full">
+          Enter Party Portal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">08</span>
+        <span>Team_08</span>
+      </a>
+
+      <div id="navGuestPill" class="nav-pill">
+        <span class="live-dot"></span>
+        <span id="navGuestName">Guest</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">Official Squad Celebration • Team_08</div>
+
+        <h1 class="hero-title">
+          Happy New Year<br />
+          <span>2027</span>
+        </h1>
+
+        <p class="hero-sub">
+          One night, one squad, zero compromises. Lock in your pass early so every platter, drink, and midnight slice is lined up on time.
+        </p>
+
+        <div class="meta-strip">
+          <span class="meta-chip" id="partyDateLabel">31 Dec 2026 • 8:00 PM Onwards</span>
+          <span class="meta-chip" id="partyVenueLabel">Shared in Team_08 Group</span>
+          <span class="meta-chip">Entry Pass: <strong>₹320+</strong></span>
+        </div>
+
+        <div class="countdown" aria-label="Countdown to 2027">
+          <div class="count-box">
+            <span class="count-num" id="cdDays">00</span>
+            <span class="count-label">Days</span>
+          </div>
+          <div class="count-box">
+            <span class="count-num" id="cdHours">00</span>
+            <span class="count-label">Hours</span>
+          </div>
+          <div class="count-box">
+            <span class="count-num" id="cdMinutes">00</span>
+            <span class="count-label">Mins</span>
+          </div>
+          <div class="count-box">
+            <span class="count-num" id="cdSeconds">00</span>
+            <span class="count-label">Secs</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#contribute" class="btn btn-primary">Pay Party Contribution</a>
+          <a href="#squad" class="btn btn-secondary">Confirmed Squad</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Party Lineup Section -->
+    <section class="section" id="lineup">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">On The Table</p>
+            <h2 class="section-title">The Night's Lineup</h2>
+          </div>
+          <span class="section-count">All Included</span>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-top">
+              <div class="menu-icon" aria-hidden="true">🍗</div>
+              <span class="menu-tag">Main Feast</span>
+            </div>
+            <h3>Royal Mandi</h3>
+            <p>Steaming aromatic Arabian mandi platter served fresh for the entire Team_08 table.</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-top">
+              <div class="menu-icon" aria-hidden="true">💨</div>
+              <span class="menu-tag">Lounge</span>
+            </div>
+            <h3>Hookah Sessions</h3>
+            <p>Rich, smooth flavours lined up for chilled late-night conversations till dawn.</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-top">
+              <div class="menu-icon" aria-hidden="true">🥤</div>
+              <span class="menu-tag">Chilled</span>
+            </div>
+            <h3>Sprite &amp; Thums Up</h3>
+            <p>Ice-cold fizzy pours stocked all night to pair with every plate and toast.</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-top">
+              <div class="menu-icon" aria-hidden="true">🎂</div>
+              <span class="menu-tag">12:00 AM</span>
+            </div>
+            <h3>Cool Cake</h3>
+            <p>Chilled celebration cake ready for the official Team_08 midnight cake-cutting.</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-top">
+              <div class="menu-icon" aria-hidden="true">🍺</div>
+              <span class="menu-tag">Refreshers</span>
+            </div>
+            <h3>Fruit Beer</h3>
+            <p>Crisp, frosty fruit beer bottles served cold to welcome 2027 in style.</p>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-top">
+              <div class="menu-icon" aria-hidden="true">🎶</div>
+              <span class="menu-tag">All Night</span>
+            </div>
+            <h3>Music &amp; Extras</h3>
+            <p>Curated party playlist, snacks, lights, and full New Year Eve squad vibes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contribution & UPI Payment Section -->
+    <section class="section" id="contribute">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Lock Your Spot</p>
+            <h2 class="section-title">Party Contribution</h2>
+          </div>
+          <span class="section-count">Min ₹320</span>
+        </div>
+
+        <div class="pay-grid">
+          <!-- Step 1: Pay via UPI -->
+          <div class="glass panel">
+            <h3 class="panel-title">Step 1 — Pay via UPI</h3>
+            <p class="panel-sub">Minimum ₹320 per person. You can contribute ₹320 or any higher amount.</p>
+
+            <div class="amount-chips">
+              <button type="button" class="chip active" data-amount="320">₹320</button>
+              <button type="button" class="chip" data-amount="400">₹400</button>
+              <button type="button" class="chip" data-amount="500">₹500</button>
+            </div>
+
+            <div class="field">
+              <label for="amountInput">Contribution Amount (₹)</label>
+              <input
+                type="number"
+                id="amountInput"
+                class="input mono"
+                value="320"
+                min="320"
+                step="10"
+                inputmode="numeric"
+              />
+            </div>
+
+            <div class="qr-wrap">
+              <div class="qr-frame">
+                <img id="upiQrImg" src="" alt="Team_08 UPI QR Code" />
+              </div>
+              <div class="upi-meta">
+                <div class="upi-label">Official UPI ID</div>
+                <div id="upiIdDisplay" class="upi-id-text">7660989466-ub05-3@ybl</div>
+                <button type="button" id="copyUpiBtn" class="btn btn-secondary btn-sm">
+                  Copy UPI ID
+                </button>
+              </div>
+            </div>
+
+            <div class="pay-stack">
+              <a id="upiPayLink" href="#" class="btn btn-primary btn-full">
+                Pay ₹<span id="payBtnAmount">320</span> via UPI App
+              </a>
+            </div>
+          </div>
+
+          <!-- Step 2: Submit Transaction ID -->
+          <div class="glass panel">
+            <h3 class="panel-title">Step 2 — Submit Payment Proof</h3>
+            <p class="panel-sub">After paying, enter your 12-digit UTR / Transaction ID for admin approval.</p>
+
+            <form id="paymentForm" class="form-stack" autocomplete="off">
+              <div class="field">
+                <label for="payerNameInput">Your Name</label>
+                <input
+                  type="text"
+                  id="payerNameInput"
+                  class="input"
+                  placeholder="Enter your name"
+                  minlength="2"
+                  maxlength="50"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="confirmAmountInput">Amount Paid (₹)</label>
+                <input
+                  type="number"
+                  id="confirmAmountInput"
+                  class="input mono"
+                  value="320"
+                  min="320"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="utrInput">UTR / UPI Reference Number</label>
+                <input
+                  type="text"
+                  id="utrInput"
+                  class="input mono"
+                  placeholder="e.g. 636219482710"
+                  minlength="6"
+                  maxlength="30"
+                  required
+                />
+              </div>
+
+              <div class="note-box">
+                Your name will appear on the Confirmed Squad wall right after Admin verifies your transaction.
+              </div>
+
+              <button type="submit" id="submitPaymentBtn" class="btn btn-primary btn-full">
+                Submit for Verification
+              </button>
+            </form>
+
+            <div id="submissionBanner" class="submission-banner hidden">
+              Submission received! Your payment is currently pending Admin verification. Once approved, your name will appear live below.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmed Squad Wall -->
+    <section class="section" id="squad">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Verified Passes</p>
+            <h2 class="section-title">Confirmed Squad</h2>
+          </div>
+          <span class="section-count" id="confirmedCount">0 Confirmed</span>
+        </div>
+
+        <div id="squadGrid" class="squad-grid">
+          <div class="empty-state">Loading confirmed Team_08 members...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>Team_08</strong> &mdash; Happy New Year 2027 Celebration Portal
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

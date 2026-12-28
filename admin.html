@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Team_08 • Admin Console</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Admin Login View -->
+  <section id="adminLoginView" class="admin-login-wrap">
+    <div class="glass admin-login-card">
+      <div style="text-align: center; margin-bottom: 22px;">
+        <div class="gate-kicker">Team_08 • Private Access</div>
+        <h1 style="font-size: 1.65rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px;">
+          Admin Console
+        </h1>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">
+          Sign in to manage party payments, approvals, and live visitor logs.
+        </p>
+      </div>
+
+      <form id="adminLoginForm" class="form-stack" autocomplete="on">
+        <div class="field">
+          <label for="adminEmail">Admin Email</label>
+          <input
+            type="email"
+            id="adminEmail"
+            class="input"
+            placeholder="Enter admin email"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input
+            type="password"
+            id="adminPassword"
+            class="input"
+            placeholder="Enter password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="adminLoginBtn" class="btn btn-primary btn-full">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard View -->
+  <div id="adminDashboardView" class="hidden">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <div class="brand">
+          <span class="brand-mark">08</span>
+          <span>Team_08 Admin</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <a href="index.html" class="btn btn-ghost btn-sm">View Site</a>
+          <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+
+        <!-- Live Summary Stats -->
+        <section class="stats-grid" aria-label="Payment and Visitor Summary">
+          <div class="stat-card">
+            <div class="stat-label">Collected</div>
+            <div id="statCollected" class="stat-value gold">₹0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Successful</div>
+            <div id="statApproved" class="stat-value green">0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Pending</div>
+            <div id="statPending" class="stat-value amber">0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Failed</div>
+            <div id="statFailed" class="stat-value red">0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Visitors</div>
+            <div id="statVisitors" class="stat-value">0</div>
+          </div>
+        </section>
+
+        <!-- Tabs & Search Bar -->
+        <section class="admin-toolbar">
+          <div class="tabs-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="pending" role="tab">
+              Pending (<span id="tabPendingCount">0</span>)
+            </button>
+            <button type="button" class="tab-btn" data-tab="approved" role="tab">
+              Successful (<span id="tabApprovedCount">0</span>)
+            </button>
+            <button type="button" class="tab-btn" data-tab="failed" role="tab">
+              Failed (<span id="tabFailedCount">0</span>)
+            </button>
+            <button type="button" class="tab-btn" data-tab="visitors" role="tab">
+              Visitors (<span id="tabVisitorsCount">0</span>)
+            </button>
+          </div>
+
+          <input
+            type="search"
+            id="adminSearch"
+            class="input search-input"
+            placeholder="Search name or UTR..."
+            autocomplete="off"
+          />
+        </section>
+
+        <!-- Dynamic Records List -->
+        <section id="recordsList" class="records-list">
+          <div class="empty-state">Loading dashboard data...</div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <strong>Team_08</strong> &mdash; Admin Control Panel • Happy New Year 2027
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
