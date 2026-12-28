@@ -51,6 +51,25 @@ let toastTimer = null;
 let qrTimer = null;
 
 // ===========================
+// PERSISTENT STORAGE HELPERS
+// ===========================
+function storageGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function storageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage restriction errors in private webviews
+  }
+}
+
+// ===========================
 // UTILITIES
 // ===========================
 function showToast(message, type = "") {
@@ -87,12 +106,16 @@ function getDeviceLabel() {
   return "Web";
 }
 
-function unlockPortal(guestName) {
+function unlockPortal(guestName, instant = false) {
   navGuestName.textContent = guestName;
   if (!payerNameInput.value.trim()) {
     payerNameInput.value = guestName;
   }
-  entryGate.classList.add("fade-out");
+  if (instant) {
+    entryGate.classList.add("hidden");
+  } else {
+    entryGate.classList.add("fade-out");
+  }
   document.body.classList.remove("locked");
 }
 
@@ -139,9 +162,9 @@ function startCountdown() {
 // ENTRY GATE & VISITOR LOG
 // ===========================
 function initEntryGate() {
-  const savedName = sessionStorage.getItem("team08_guest_name");
+  const savedName = storageGet("team08_guest_name");
   if (savedName) {
-    unlockPortal(savedName);
+    unlockPortal(savedName, true);
     return;
   }
 
@@ -169,8 +192,8 @@ function initEntryGate() {
       console.error("Visitor log failed:", err);
     }
 
-    sessionStorage.setItem("team08_guest_name", rawName);
-    unlockPortal(rawName);
+    storageSet("team08_guest_name", rawName);
+    unlockPortal(rawName, false);
     showToast(`Welcome to ${PARTY_CONFIG.gangName}, ${rawName}!`, "success");
   });
 }
@@ -267,7 +290,7 @@ function initUpiControls() {
 // PAYMENT PROOF SUBMISSION
 // ===========================
 function syncSubmissionStatusBanner() {
-  const lastUtr = sessionStorage.getItem("team08_last_utr");
+  const lastUtr = storageGet("team08_last_utr");
   if (!lastUtr) return;
 
   const isApproved = confirmedMembers.some(
@@ -288,7 +311,7 @@ function syncSubmissionStatusBanner() {
 }
 
 function initPaymentForm() {
-  if (sessionStorage.getItem("team08_last_utr")) {
+  if (storageGet("team08_last_utr")) {
     syncSubmissionStatusBanner();
   }
 
@@ -326,7 +349,7 @@ function initPaymentForm() {
         createdAt: serverTimestamp()
       });
 
-      sessionStorage.setItem("team08_last_utr", utr);
+      storageSet("team08_last_utr", utr);
       utrInput.value = "";
       syncSubmissionStatusBanner();
       showToast("Payment submitted! Waiting for Admin approval.", "success");
